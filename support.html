@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Support — HoldOn</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', sans-serif;
+    background: #faf9ff;
+    color: #1a0630;
+    line-height: 1.7;
+  }
+  header {
+    background: linear-gradient(135deg, #9A59D3 0%, #5b1fa8 100%);
+    padding: 48px 24px 40px;
+    text-align: center;
+  }
+  .logo {
+    font-size: 28px;
+    font-weight: 800;
+    color: #fff;
+    letter-spacing: -0.5px;
+    margin-bottom: 8px;
+  }
+  .logo span { color: #4DD9C0; }
+  header p { color: rgba(255,255,255,0.75); font-size: 15px; }
+  main {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 48px 24px 80px;
+  }
+  h1 {
+    font-size: 32px;
+    font-weight: 800;
+    margin-bottom: 8px;
+    letter-spacing: -0.5px;
+  }
+  .intro {
+    font-size: 17px;
+    color: #4a3060;
+    margin-bottom: 48px;
+    border-left: 3px solid #4DD9C0;
+    padding-left: 16px;
+  }
+  .faq-section h2 {
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: #9A59D3;
+    margin-bottom: 20px;
+    margin-top: 48px;
+  }
+  .faq-item {
+    background: #fff;
+    border: 1.5px solid #e8dff8;
+    border-radius: 14px;
+    padding: 20px 24px;
+    margin-bottom: 12px;
+    cursor: pointer;
+  }
+  .faq-q {
+    font-size: 16px;
+    font-weight: 600;
+    color: #1a0630;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+  }
+  .faq-q::after {
+    content: "+";
+    font-size: 20px;
+    color: #9A59D3;
+    flex-shrink: 0;
+    font-weight: 300;
+  }
+  .faq-a {
+    font-size: 15px;
+    color: #4a3060;
+    margin-top: 12px;
+    display: none;
+    line-height: 1.6;
+  }
+  .faq-item.open .faq-a { display: block; }
+  .faq-item.open .faq-q::after { content: "−"; }
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-top: 20px;
+  }
+  @media (max-width: 500px) { .contact-grid { grid-template-columns: 1fr; } }
+  .contact-card {
+    background: #fff;
+    border: 1.5px solid #e8dff8;
+    border-radius: 16px;
+    padding: 24px;
+    text-align: center;
+  }
+  .contact-card .icon {
+    font-size: 32px;
+    margin-bottom: 12px;
+  }
+  .contact-card h3 {
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+  .contact-card p {
+    font-size: 14px;
+    color: #9a8ab0;
+    margin-bottom: 16px;
+  }
+  .contact-card a {
+    display: inline-block;
+    background: linear-gradient(135deg, #9A59D3, #5b1fa8);
+    color: #fff;
+    font-weight: 600;
+    font-size: 14px;
+    padding: 10px 24px;
+    border-radius: 50px;
+    text-decoration: none;
+  }
+  .tip-box {
+    background: #f0fdf9;
+    border: 1.5px solid #4DD9C0;
+    border-radius: 14px;
+    padding: 20px 24px;
+    margin-top: 32px;
+    font-size: 15px;
+    color: #0f5c50;
+  }
+  .tip-box strong { display: block; margin-bottom: 4px; font-size: 16px; }
+  footer {
+    text-align: center;
+    padding: 24px;
+    font-size: 13px;
+    color: #9a8ab0;
+  }
+  footer a { color: #9A59D3; text-decoration: none; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">Hold<span>On</span></div>
+  <p>Budget Bodyguard — Support</p>
+</header>
+
+<main>
+  <h1>How can we help?</h1>
+  <p class="intro">We typically respond within 24 hours. For fastest help, check the FAQ below first — most questions are answered there.</p>
+
+  <div class="faq-section">
+    <h2>Getting started</h2>
+
+    <div class="faq-item" onclick="toggle(this)">
+      <div class="faq-q">How does HoldOn intercept my shopping apps?</div>
+      <div class="faq-a">HoldOn uses Apple's Screen Time framework to detect when you open a shopping app you've selected. When you open that app, HoldOn shows you a quick reality check — your budget, the impact of your purchase, and 3 questions to help you decide if it's really worth it. The interception happens directly on your device; no data about which apps you use is ever sent to our servers.</div>
+    </div>
+
+    <div class="faq-item" onclick="toggle(this)">
+      <div class="faq-q">Why do I need to grant Screen Time permission?</div>
+      <div class="faq-a">Apple requires explicit permission for any app that monitors usage of other apps. This permission is what allows HoldOn to detect when you open Amazon, Zara, Shein, or any other app you've chosen to watch. Without it, HoldOn can't intercept anything. Your app selection stays private on your device — we never see which apps you've chosen.</div>
+    </div>
+
+    <div class="faq-item" onclick="toggle(this)">
+      <div class="faq-q">How do I add or change the apps I want to monitor?</div>
+      <div class="faq-a">Go to Settings → Apps to Watch → tap "Select Apps to Watch". You'll see Apple's native app picker. Free plan users can monitor 1 app. Premium users can monitor unlimited apps. Changes take effect immediately.</div>
+    </div>
+  </div>
+
+  <div class="faq-section">
+    <h2>Premium & billing</h2>
+
+    <div class="faq-item" onclick="toggle(this)">
+      <div class="faq-q">How do I cancel my subscription?</div>
+      <div class="faq-a">HoldOn subscriptions are managed directly by Apple. To cancel: open the Settings app on your iPhone → tap your name → Subscriptions → find HoldOn → Cancel Subscription. You'll keep Premium access until the end of your current billing period.</div>
+    </div>
+
+    <div class="faq-item" onclick="toggle(this)">
+      <div class="faq-q">I have a promo code — where do I enter it?</div>
+      <div class="faq-a">On the paywall screen (the "Go Premium" or "Start saving today!" screen), tap "I have a promo code" just below the "Start here" button. Enter your code and tap Apply. If valid, you'll see the discounted price applied automatically. The discount applies to your first payment only.</div>
+    </div>
+
+    <div class="faq-item" onclick="toggle(this)">
+      <div class="faq-q">Can I restore my purchase on a new device?</div>
+      <div class="faq-a">Yes. On the paywall screen, scroll down and tap "Restore purchase". As long as you're signed in with the same Apple ID you used to purchase, your Premium will be restored at no cost.</div>
+    </div>
+  </div>
+
+  <div class="faq-section">
+    <h2>Account & data</h2>
+
+    <div class="faq-item" onclick="toggle(this)">
+      <div class="faq-q">How do I delete my account and data?</div>
+      <div class="faq-a">Send us an email at holdon.app@gmail.com with the subject "Delete my account" from the email address associated with your HoldOn account. We'll permanently delete all your data within 30 days and confirm once it's done.</div>
+    </div>
+
+    <div class="faq-item" onclick="toggle(this)">
+      <div class="faq-q">My savings or streak data seems wrong — what do I do?</div>
+      <div class="faq-a">First, try closing and reopening the app — your dashboard syncs with our servers on launch. If data is still incorrect after 24 hours, contact us at holdon.app@gmail.com with a description of what you expected vs. what you see, and we'll investigate.</div>
+    </div>
+  </div>
+
+  <div class="faq-section">
+    <h2>Contact us</h2>
+
+    <div class="contact-grid">
+      <div class="contact-card">
+        <div class="icon">✉️</div>
+        <h3>Email support</h3>
+        <p>For account issues, billing questions, or bug reports.</p>
+        <a href="mailto:holdon.app@gmail.com">Send email</a>
+      </div>
+      <div class="contact-card">
+        <div class="icon">⏱️</div>
+        <h3>Response time</h3>
+        <p>We typically reply within 24 hours, Monday to Friday.</p>
+        <a href="mailto:holdon.app@gmail.com">holdon.app@gmail.com</a>
+      </div>
+    </div>
+
+    <div class="tip-box">
+      <strong>📝 When contacting us, please include:</strong>
+      Your iPhone model, iOS version, and a brief description of the issue. Screenshots are always helpful!
+    </div>
+  </div>
+</main>
+
+<footer>
+  © 2026 HoldOn · <a href="privacy-policy.html">Privacy Policy</a> · holdon.app@gmail.com
+</footer>
+
+<script>
+  function toggle(el) {
+    el.classList.toggle('open');
+  }
+</script>
+
+</body>
+</html>
